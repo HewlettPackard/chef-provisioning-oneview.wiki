@@ -1,3 +1,8 @@
+- **SSL Certificate Verification Issues**
+  
+  Unless you create valid certificates for the Chef, OneView, and ICsP servers, you may see these errors. The proper way to handle this is to import these "untrusted" certificates into your machine's trusted certificate store, not just turn off all ssl certificate validations.
+  - **Solution:** See [examples/ssl_issues.md](https://github.com/HewlettPackard/chef-provisioning-oneview/blob/master/examples/ssl_issues.md) and [examples/install_ssl_certs.rb](https://github.com/HewlettPackard/chef-provisioning-oneview/blob/master/examples/install_ssl_certs.rb)
+
 - **Chef run fails with "NoMethodError: private method `include' called for Chef::Resource::Machine:Class"**
   ```
 NoMethodError: private method 'include' called for Chef::Resource::Machine:Class
