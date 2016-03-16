@@ -1,4 +1,13 @@
-- **gem install fails with...**
+- **Chef run fails with "NoMethodError: private method `include' called for Chef::Resource::Machine:Class"**
+  ```
+NoMethodError: private method 'include' called for Chef::Resource::Machine:Class
+/home/chef/.gem/ruby/gems/cheffish-2.0.2/lib/cheffish.rb:117:in node_attributes' /home/chef/.gem/ruby/gems/chef-provisioning-1.6.0/lib/chef/resource/machine.rb:31:inclass:Machine'
+/home/chef/.gem/ruby/gems/chef-provisioning-1.6.0/lib/chef/resource/machine.rb:8:in <class:Resource>'
+  ```
+  - **Root Cause:** Ruby versions below 2.1 define `Module.include()` as a private method, while 2.1 and above define it as public. [Cheffish](https://github.com/chef/cheffish/blob/master/lib/cheffish.rb) calls the include method on the Chef::Resource::Machine class, expecting it to be public.
+  - **Solution:** Upgrade your ruby version to >= 2.1. Since this is running inside chef-client (which has it's own Ruby installation), you'll probably have to upgrade your chef-client version.
+
+- **'gem install chef-provisioning-oneview' fails with...**
   ```
 gem install chef-provisioning-oneview
 Building native extensions.  This could take a while...
