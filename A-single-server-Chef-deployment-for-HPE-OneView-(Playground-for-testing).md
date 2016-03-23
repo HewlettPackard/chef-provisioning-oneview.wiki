@@ -214,14 +214,14 @@ gem install 'chef-provisioning-oneview'
 
 Chef have simplified the configuration work required for an end user to have the workstation tools communicate correctly and securely with the server components. In order to grab this configuration a user needs to log into the Chef-Server web UI and download the "Starter Kit", which contains all of the configuration files and certificates to allow a workstation to speak to a chef-server. In our configuration:
 
-- Open Web Browser to `http://10.0.0.1`
+- Open Web Browser to `http://10.0.0.20`
 - Authenticate with the Username / Password we created with `chef-server-ctl user-create` earlier
 - Navigate to Administration tab, select our organisation and then select the "Download Starter Kit" option.
 
 This .zip archive needs moving to the server and unzipping, in our example we will be making use of chef via the use of the chef user. So we will scp our starter kit to the chef users home directory:
 
 ```
-scp starter\ kit.zip chef:10.0.0.1:
+scp starter\ kit.zip chef:10.0.0.20:
 Password:
 ```
 If we unzip this archive in the home directory correctly we should find that a `.chef/` directory has been created in here we will the file `knife.rb` and some .pem files. These all contain the configuration details that the knife tool will use to authenticate to the chef-server. 
