@@ -14,7 +14,7 @@ The key component to a recipe is the **action** that will be performed, these ac
 
 ###Machine actions
 
-All of the machine actions are defined here [https://docs.chef.io/provisioning.html#id2](machine actions), however the HPE OneView driver has been designed to make use of three specific actions:
+All of the machine actions are defined [here](https://docs.chef.io/resource_machine.html#actions). The HPE OneView driver supports all these actions, but here we'll highlight three specific actions:
 
 ```:converge```This action is meant to provide the full lifecycle of steps, from defining physical infrastructure with a OneView template to deploying an operating system and then finally installing the chef-client.
 
@@ -39,11 +39,11 @@ machine 'chef' do
   }
 ```
 
-The first line of this recipe invokes the Chef Provisioning library ```require 'chef/provisioning'``` and this ensures that chef will run this recipe in a particular manner. The second line ```with_driver 'oneview'``` has chef load up the HPE OneView Chef driver and check it for syntax/configuration errors. The line ```machine 'chef' do``` defines the machine that is to be acted upon, dependant on the action being performed. The **action** being passed is ```action :converge```, and this action will perform a number function calls and make use of the configuration defined in the section titled ```machine_options :driver_options => {...}```. 
+The first line of this recipe invokes the Chef Provisioning library ```require 'chef/provisioning'``` and this ensures that Chef will run this recipe in a particular manner. The second line ```with_driver 'oneview'``` has chef load up the HPE OneView Chef driver and check it for syntax/configuration errors. The line ```machine 'chef' do``` defines the machine that is to be acted upon, dependent on the action being performed. The **action** being passed is ```action :converge```, and this action will perform a number function calls and make use of the configuration defined in the section titled ```machine_options :driver_options => {...}```. 
 
 ####Behind the scenes
 
-`with_driver 'oneview'` - This will call the function `def initialize(canonical_url, config)` in the oneview driver that will test the configuration specified in knife.rb. It will attempt to log into HPE OneView and ICSP and retrieve API versioning.
+`with_driver 'oneview'` - This will call the function `def initialize(canonical_url, config)` in the oneview driver that will test the configuration specified in knife.rb. It will attempt to log into HPE OneView and ICSP and retrieve API versions.
 
 `action :converge` - This will call a number of functions in a serial fashion that will provide and build infrastructure as defined in the recipe. 
 
